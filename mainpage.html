@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finders Keepers - Lost and Found</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-area">
+            <a href="#" id="logo-home-link" class="logo-link">
+                <img src="LOGO.jpg" alt="Finders Keepers Logo" class="header-logo-img">
+            </a>
+        </div>
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Search items...">
+        </div>
+        <nav class="nav-links">
+            <a href="#" id="nav-home">Home</a>
+            <a href="#" id="nav-browse">Browse</a>
+            <div class="dropdown">
+                <a href="#" class="dropbtn">Categories ></a>
+                <div class="dropdown-content">
+                    <a href="#" data-cat="Gadgets">Gadgets</a>
+                    <a href="#" data-cat="Clothes">Clothes</a>
+                    <a href="#" data-cat="ID/Cards">ID/Cards</a>
+                    <a href="#" data-cat="Others..">Others..</a>
+                </div>
+            </div>
+        </nav>
+        <button class="btn-login-header" id="auth-main-btn">LOGIN</button>
+    </header>
+
+    <main id="home-view">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>LOST SOMETHING IN<br><span class="text-red">CAMPUS?</span></h1>
+                <div class="hero-action-row">
+                    <button class="btn-hero-lost" id="hero-lost-btn">I LOST SOMETHING</button>
+                    <button class="btn-hero-found" id="hero-found-btn">I FOUND SOMETHING</button>
+                </div>
+                <div class="info-box-yellow">
+                    <p>WE HELP REUNITE STUDENTS WITH THEIR BELONGINGS. REPORT LOST ITEMS, BROWSE FOUND ITEMS, AND GET NOTIFIED WHEN YOUR STUFF IS FOUND!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-report-bar">
+            <div class="quick-report-text">
+                <span class="text-red font-bold">Quick Report</span>
+                <span>Can't find what you're looking for? Post it in 30 seconds!</span>
+            </div>
+            <button class="btn-lost-something" id="quick-lost-btn">I LOST SOMETHING</button>
+        </section>
+
+        <section class="recent-items-section">
+            <h2>RECENTLY <span class="text-yellow">REPORTED ITEMS</span></h2>
+            <p class="subtitle">Check out what's been lost or found recently on campus</p>
+            
+            <div class="filter-tabs">
+                <button class="tab active" data-filter="all">All</button>
+                <button class="tab" data-filter="lost">Lost Items</button>
+                <button class="tab" data-filter="found">Found Items</button>
+                <button class="tab" data-filter="claimed">Recently Claimed</button>
+            </div>
+
+            <div class="items-grid" id="items-container">
+            </div>
+
+            <button class="btn-view-all" id="view-all-items-btn">VIEW ALL ITEMS</button>
+        </section>
+
+        <section class="locations-section">
+            <h2>Popular <span class="text-yellow">Campus Locations</span></h2>
+            <p class="subtitle">Where items are most often lost and found</p>
+
+            <div class="locations-grid">
+                <div class="location-card">
+                    <div class="location-img" style="background-image: url('library.JPG');"></div>
+                    <h3>Library</h3>
+                </div>
+                <div class="location-card">
+                    <div class="location-img" style="background-image: url('Cafeteria.JPG');"></div>
+                    <h3>Cafeteria</h3>
+                </div>
+                <div class="location-card">
+                    <div class="location-img" style="background-image: url('Computer Lab.JPG');"></div>
+                    <h3>Computer Lab</h3>
+                </div>
+            </div>
+            
+            <div class="trusted-by">
+                <p>Trusted By</p>
+                <div class="trusted-entities">
+                    <span>Student Government</span>
+                    <span>Library</span>
+                    <span>Campus Security</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-bottom-section">
+            <h2>Ready to find your lost item?</h2>
+            <p>Join Thousands of Students who reunited with their items</p>
+            <div class="cta-buttons">
+                <button class="btn-yellow-solid" id="cta-login">LOGIN</button>
+                <button class="btn-yellow-solid" id="cta-signup">SIGNUP</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="browse-view" class="hidden">
+        <section class="recent-items-section">
+            <h2>BROWSE <span class="text-yellow">ALL ITEMS</span></h2>
+            <p class="subtitle" id="browse-subtitle">Showing all recent items on campus</p>
+            <div class="items-grid-browse" id="browse-items-container">
+            </div>
+        </section>
+    </main>
+
+    <main id="item-details-view" class="hidden">
+        <section class="details-container">
+            <button class="btn-back" id="details-back-btn">← Back to Items</button>
+            <div class="details-wrapper">
+                <div class="details-image-container">
+                    <div class="details-image" id="details-img">🖼️</div>
+                </div>
+                <div class="details-info">
+                    <div id="details-status-badge" class="badge"></div>
+                    <h2 id="details-title">Item Title</h2>
+                    <p><strong>Category:</strong> <span id="details-category">Category</span></p>
+                    <p><strong>Color / Appearance:</strong> <span id="details-appearance">Description</span></p>
+                    <p><strong>Time Reported:</strong> <span id="details-time">Time</span></p>
+                    <p class="details-disclaimer">To claim or verify ownership of this item, please visit the Campus Security Desk or contact the reporter via system options.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay hidden" id="auth-modal">
+        <div class="modal-card auth-card">
+            <button class="modal-close" id="auth-close">×</button>
+            <div class="modal-logo-area">
+                <div class="logo-circle large-logo">
+                    <img src="LOGO.jpg" alt="Finders Keepers Logo">
+                </div>
+            </div>
+            <h3 id="auth-title">LOGIN</h3>
+            <div class="form-group">
+                <label id="label-email">Email Address:</label>
+                <input type="email" id="auth-email">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <div class="password-input-container">
+                    <input type="password" id="auth-password">
+                    <span class="toggle-password" id="toggle-pwd-view">👁️</span>
+                </div>
+            </div>
+            <button class="btn-modal-submit" id="auth-submit">LOGIN</button>
+            <p class="auth-switch-text" id="auth-switch-prompt">Don't have an account? <span id="auth-switch-link">Sign Up</span></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="report-modal">
+        <div class="modal-card report-card">
+            <button class="modal-close" id="report-close">×</button>
+            <h2 id="report-form-title" class="report-main-title">REPORT A MISSING ITEM</h2>
+            <hr class="report-title-line">
+            
+            <div class="form-group text-left">
+                <label class="report-label">ITEM TITLE:</label>
+                <input type="text" id="report-title" class="report-input">
+            </div>
+            
+            <div class="report-form-row">
+                <div class="form-group text-left flex-1">
+                    <label class="report-label">CATEGORY:</label>
+                    <select id="report-category" class="report-input select-input">
+                        <option value="">Select a category:</option>
+                        <option value="Gadgets">Gadgets</option>
+                        <option value="Clothes">Clothes</option>
+                        <option value="ID/Cards">ID/Cards</option>
+                        <option value="Others..">Others..</option>
+                    </select>
+                </div>
+                <div class="form-group text-left flex-1">
+                    <label class="report-label">COLOR/APPEARANCE:</label>
+                    <input type="text" id="report-appearance" class="report-input">
+                </div>
+            </div>
+
+            <div class="form-group text-left" style="margin-top: 15px;">
+                <label class="report-label">UPLOAD ITEM IMAGE:</label>
+                <input type="file" id="report-image" class="report-input file-input" accept="image/*">
+                <div id="image-preview-container" class="hidden">
+                    <img id="image-preview" src="" alt="Preview">
+                </div>
+            </div>
+            
+            <button class="btn-report-submit" id="report-submit">SUBMIT</button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-col brand-col">
+            <h4>Finders Keepers</h4>
+            <p>Reuniting students with their belongings. Your lost items find their way home.</p>
+            <div class="social-icons">
+                <span>📘</span> <span>📷</span> <span>🐦</span> <span>🎵</span>
+            </div>
+        </div>
+        <div class="footer-col support-col">
+            <h4>Support</h4>
+            <a href="#">FAQ</a>
+            <a href="#">Terms of Use</a>
+        </div>
+        <div class="footer-col contact-col">
+            <h4>Contact Info</h4>
+            <p>📍 Cebu Institute of Technology</p>
+            <p>📞 (032) 123-456-789</p>
+            <p>✉️ helloworld@gmail.com</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
